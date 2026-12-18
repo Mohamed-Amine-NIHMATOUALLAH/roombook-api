@@ -79,7 +79,7 @@ public class Reservation {
      * @return true si les deux réservations se chevauchent
      */
     public boolean chevauche(Reservation autre) {
-        // BUG: ligne incorrecte pour démonstration du test
-        return salle.equals(autre.salle) && !debut.isAfter(autre.fin) && autre.debut.isBefore(fin);
+        // BUG: oubli de vérifier la salle
+        return debut.isBefore(autre.fin) && autre.debut.isBefore(fin);
     }
 }
